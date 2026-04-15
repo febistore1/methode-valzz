@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bug Gojo By Valzz</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      background: url('https://files.rnzz.site/IMG-20260415-WA0003.jpg') center center / cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+    }
+
+    .fake-site {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      backdrop-filter: blur(4px);
+      background: rgba(0,0,0,0.25);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+      color: black;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #jumpscare {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      z-index: 9999;
+      background: black;
+    }
+
+    #jumpscare video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="fake-site">
+    <h1>Bug Gojo By Valzz</h1>
+    <p>Bug wa gojo</p>
+    <button onclick="startScare()">Lihat fitur</button>
+  </div>
+
+  <div id="jumpscare">
+    <video id="scareVideo" autoplay playsinline>
+      <source src="https://files.catbox.moe/dpuipc.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <script>
+    function startScare() {
+      document.querySelector('.fake-site').style.display = 'none';
+      document.querySelector('.overlay').style.display = 'none';
+      const scare = document.getElementById('jumpscare');
+      const video = document.getElementById('scareVideo');
+      scare.style.display = 'block';
+      video.volume = 1;
+      video.play();
+    }
+
+    setTimeout(startScare, 50000);
+  </script>
+</body>
+</html>
